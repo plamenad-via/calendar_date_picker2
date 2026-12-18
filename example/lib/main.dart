@@ -1,6 +1,5 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 final today = DateUtils.dateOnly(DateTime.now());
 
@@ -9,7 +8,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +33,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key, required this.title}) : super(key: key);
+  const MyHomePage({super.key, required this.title});
 
   final String title;
 
@@ -148,7 +147,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return valueText;
   }
 
-  _buildCalendarDialogButton() {
+  SizedBox _buildCalendarDialogButton() {
     const dayTextStyle =
         TextStyle(color: Colors.black, fontWeight: FontWeight.w700);
     final weekendTextStyle =
@@ -322,7 +321,7 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  _buildScrollCalendarDialogButton() {
+  SizedBox _buildScrollCalendarDialogButton() {
     const dayTextStyle =
         TextStyle(color: Colors.black, fontWeight: FontWeight.w700);
     final weekendTextStyle =

@@ -1,3 +1,8 @@
+## [2.1.0]
+- feat: migrate to Flutter 3.50 / Dart 3.14: use `package:material_ui` instead of the deprecated `package:flutter/material.dart`
+- fix: replace deprecated `SemanticsService.announce` with `SemanticsService.sendAnnouncement`
+- chore: bump `flutter_lints` to ^6.0.0 and apply its fixes (super parameters, library name)
+
 ## [2.0.1]
 - fix: default month picker `isMonthSelectable` logics
 - fix: range picker start & end dates assertion message

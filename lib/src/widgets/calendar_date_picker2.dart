@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -44,8 +44,8 @@ class CalendarDatePicker2 extends StatefulWidget {
     this.onValueChanged,
     this.displayedMonthDate,
     this.onDisplayedMonthChanged,
-    Key? key,
-  }) : super(key: key) {
+    super.key,
+  }){
     const valid = true;
     const invalid = false;
 
@@ -141,7 +141,8 @@ class _CalendarDatePicker2State extends State<CalendarDatePicker2> {
       _announcedInitialDate = true;
       for (final date in _selectedDates) {
         if (date != null) {
-          SemanticsService.announce(
+          SemanticsService.sendAnnouncement(
+            View.of(context),
             _localizations.formatFullDate(date),
             _textDirection,
           );
@@ -173,7 +174,8 @@ class _CalendarDatePicker2State extends State<CalendarDatePicker2> {
       if (_selectedDates.isNotEmpty) {
         for (final date in _selectedDates) {
           if (date != null) {
-            SemanticsService.announce(
+            SemanticsService.sendAnnouncement(
+              View.of(context),
               _mode == CalendarDatePicker2Mode.day
                   ? _localizations.formatMonthYear(date)
                   : _mode == CalendarDatePicker2Mode.month
